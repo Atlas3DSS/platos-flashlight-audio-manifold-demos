@@ -10,8 +10,10 @@ Every generated audio clip from our orthogonal speech manifold experiments is pu
 - **Click play and compare:** the live web player plays one clip at a time at a safe default volume (`45%`), with filter tabs for clinical Speech Pathology flows (`5s` to `2m`), paralinguistic glides (laughing, whispering, sad, confused, enunciated, happy), global English dialects, ten languages on one locked voice, exact mathematical round-trip reversibility, two 5x5 compositional grids, real trained rank-8 flat-map LoRAs, and our Alpha surgical single-phoneme proof of concept.
 - **Honest labels on every section:** every stage states plainly whether it is untrained orthogonal rotation on frozen `Qwen3-TTS-1.7B`, trained rank-8 flat-map LoRAs, or an Alpha 0.6B surgical phoneme adapter (`Pre-Experiment-8`). Nothing is hidden when a control behaves unexpectedly (for example, on the 5x5 2D grids, both orthogonal pullback and naive addition scored `0.0%` Whisper word error because the base model's layer normalization absorbs vector scale, so human ears can judge axis purity directly).
 
-### Included Audio Inventory (`237` verified clips, zero exceptions)
+### Included Audio Inventory (`270` verified clips, zero exceptions)
 
+- **Clinical SLP Flows (5s to 2m Stock -> Ours):** `5` clips
+- **Clinical SLP Individual Segments (28 Stock & Ours Pairs):** `28` clips
 - **Card 1: Paralinguistic Morphs (Laughing, Whisper, Sad, Confused, Enunciated, Happy):** `43` clips
 - **Card 2: Global Dialect & Clinical SLP Passage Atlas (Sliders + World Tour):** `42` clips
 - **Card 3: One Voice, Ten Languages & Mid-Sentence Code-Switching:** `16` clips
