@@ -1,0 +1,317 @@
+{
+  "certifies_zero_unknowns": false,
+  "clips": [
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_01_stock_base",
+      "dsp": {
+        "duration_s": 5.36,
+        "f0_std_hz": 32.18,
+        "median_f0_hz": 133.33,
+        "peak": 0.7158,
+        "rms": 0.11648,
+        "voiced_frames": 167,
+        "zcr": 0.1075
+      },
+      "lufs": {
+        "integrated_lufs": -18.1,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/rainbow_opening_01_stock_base.mp3",
+      "mp3_sha256": "b4926df96e0c450e818fd105eaf89a649ffb88405a3e98597907867f5110ab9b",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Stock Baseline",
+      "wav": "wav/rainbow_opening_01_stock_base.wav",
+      "wav_sha256": "7d4c6b241d37b2096602477b2df755cad025198621d3e6077aa8796e0ce233ae",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_02_scottish_untrained_alpha",
+      "dsp": {
+        "duration_s": 5.17,
+        "f0_std_hz": 27.94,
+        "median_f0_hz": 139.53,
+        "peak": 0.7349,
+        "rms": 0.06441,
+        "voiced_frames": 158,
+        "zcr": 0.1231
+      },
+      "lufs": {
+        "integrated_lufs": -18.9,
+        "true_peak_dbtp": -3.0
+      },
+      "mp3": "mp3/rainbow_opening_02_scottish_untrained_alpha.mp3",
+      "mp3_sha256": "3b264e312fb120161908a0d7dfb6d21c5691507c2bb74f4f546a0e0ae9e2d6d5",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Scottish Untrained Alpha SO(2048)",
+      "wav": "wav/rainbow_opening_02_scottish_untrained_alpha.wav",
+      "wav_sha256": "848bb1a8946b6c7560579d51bd6e556be02d613ac2d0aa05f56ca651fed32ba4",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_03_scottish_trained_flatmap_lora",
+      "dsp": {
+        "duration_s": 5.25,
+        "f0_std_hz": 38.89,
+        "median_f0_hz": 127.66,
+        "peak": 0.6946,
+        "rms": 0.06759,
+        "voiced_frames": 154,
+        "zcr": 0.1322
+      },
+      "lufs": {
+        "integrated_lufs": -18.8,
+        "true_peak_dbtp": -3.0
+      },
+      "mp3": "mp3/rainbow_opening_03_scottish_trained_flatmap_lora.mp3",
+      "mp3_sha256": "8e27b637970377a977da015611db55c34cb123b8c8ff06bc88d36d858fc63508",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Scottish Trained Local Flat-Map LoRA",
+      "wav": "wav/rainbow_opening_03_scottish_trained_flatmap_lora.wav",
+      "wav_sha256": "7da112375057fe86a578f0c70511be256393f65a550942aa5ea152632f8f16dc",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_04_irish_untrained_alpha",
+      "dsp": {
+        "duration_s": 4.82,
+        "f0_std_hz": 40.31,
+        "median_f0_hz": 98.77,
+        "peak": 0.7824,
+        "rms": 0.07836,
+        "voiced_frames": 143,
+        "zcr": 0.1112
+      },
+      "lufs": {
+        "integrated_lufs": -19.0,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/rainbow_opening_04_irish_untrained_alpha.mp3",
+      "mp3_sha256": "95e04e72a66424425568cbe5875e09edcc5e2a562f20aaa2618109b08c2798c3",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Irish Untrained Alpha SO(2048)",
+      "wav": "wav/rainbow_opening_04_irish_untrained_alpha.wav",
+      "wav_sha256": "cbbaad7938d38f272e37d2961810a10dc649c65ea2b37ea2818c24f6a51f9812",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_05_irish_trained_flatmap_lora",
+      "dsp": {
+        "duration_s": 4.91,
+        "f0_std_hz": 35.81,
+        "median_f0_hz": 104.8,
+        "peak": 0.6438,
+        "rms": 0.07157,
+        "voiced_frames": 148,
+        "zcr": 0.1025
+      },
+      "lufs": {
+        "integrated_lufs": -18.8,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/rainbow_opening_05_irish_trained_flatmap_lora.mp3",
+      "mp3_sha256": "93daabff368c3b9bca015d1961c9aa23a28d2025bf7f5cc2de93c2eddd41a4c8",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Irish Trained Local Flat-Map LoRA",
+      "wav": "wav/rainbow_opening_05_irish_trained_flatmap_lora.wav",
+      "wav_sha256": "b2eb49a9f2a045564b92603a90acf7956f2fa08da8e776604877c7caac6b89e1",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "clip_id": "rainbow_opening_06_sc_ie_orthogonal_lora_pullback",
+      "dsp": {
+        "duration_s": 5.34,
+        "f0_std_hz": 38.69,
+        "median_f0_hz": 116.5,
+        "peak": 0.7431,
+        "rms": 0.08242,
+        "voiced_frames": 163,
+        "zcr": 0.1184
+      },
+      "lufs": {
+        "integrated_lufs": -18.8,
+        "true_peak_dbtp": -3.0
+      },
+      "mp3": "mp3/rainbow_opening_06_sc_ie_orthogonal_lora_pullback.mp3",
+      "mp3_sha256": "1bdca58b7276b2661255ea214bf0e33a90a42e7d5e435310cff772ca56acf4b5",
+      "text": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+      "title": "rainbow_opening: Scottish+Irish QR-Stiefel Orthogonal LoRA",
+      "wav": "wav/rainbow_opening_06_sc_ie_orthogonal_lora_pullback.wav",
+      "wav_sha256": "3f1f6e3a6ece03d428d32906054ff52fb9a1766a6c8a1847a8b2da0561124775",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_01_stock_base",
+      "dsp": {
+        "duration_s": 6.37,
+        "f0_std_hz": 22.92,
+        "median_f0_hz": 123.08,
+        "peak": 0.7584,
+        "rms": 0.0989,
+        "voiced_frames": 192,
+        "zcr": 0.1095
+      },
+      "lufs": {
+        "integrated_lufs": -18.4,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/northwind_opening_01_stock_base.mp3",
+      "mp3_sha256": "4557cdb9468e21fe276eb4341afd8d17daf34a1af394815959573ee7cd58ce15",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Stock Baseline",
+      "wav": "wav/northwind_opening_01_stock_base.wav",
+      "wav_sha256": "20d4a795288f7fbf488be81aa116c0818715f25ac88c6eee3b5fc3ef22421b51",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger, when a traveller came along, wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_02_scottish_untrained_alpha",
+      "dsp": {
+        "duration_s": 5.87,
+        "f0_std_hz": 33.31,
+        "median_f0_hz": 119.11,
+        "peak": 0.7355,
+        "rms": 0.05863,
+        "voiced_frames": 174,
+        "zcr": 0.1146
+      },
+      "lufs": {
+        "integrated_lufs": -19.3,
+        "true_peak_dbtp": -3.0
+      },
+      "mp3": "mp3/northwind_opening_02_scottish_untrained_alpha.mp3",
+      "mp3_sha256": "17d87197f2067271e12454838e1fbe8a0e2e48c4bbd6e1b8cc5afe9b8257bb10",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Scottish Untrained Alpha SO(2048)",
+      "wav": "wav/northwind_opening_02_scottish_untrained_alpha.wav",
+      "wav_sha256": "3aaf2d7ea69ee21abd60143a070ca1edc642e82a75bf5d34fd01c640b59365d7",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_03_scottish_trained_flatmap_lora",
+      "dsp": {
+        "duration_s": 5.9,
+        "f0_std_hz": 21.37,
+        "median_f0_hz": 129.73,
+        "peak": 0.5681,
+        "rms": 0.06211,
+        "voiced_frames": 184,
+        "zcr": 0.1203
+      },
+      "lufs": {
+        "integrated_lufs": -18.6,
+        "true_peak_dbtp": -3.0
+      },
+      "mp3": "mp3/northwind_opening_03_scottish_trained_flatmap_lora.mp3",
+      "mp3_sha256": "2a005f7b04a7aea6febbfef457a5338cbfb194a7470bdbf890264399a8bb7f76",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Scottish Trained Local Flat-Map LoRA",
+      "wav": "wav/northwind_opening_03_scottish_trained_flatmap_lora.wav",
+      "wav_sha256": "cbbfdadc777c83a09e0d54b94e05ad06dbead8978e86ef7c7633a30c07adec49",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger. When a traveler came along wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_04_irish_untrained_alpha",
+      "dsp": {
+        "duration_s": 6.22,
+        "f0_std_hz": 29.67,
+        "median_f0_hz": 96.0,
+        "peak": 0.808,
+        "rms": 0.06569,
+        "voiced_frames": 179,
+        "zcr": 0.1021
+      },
+      "lufs": {
+        "integrated_lufs": -18.9,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/northwind_opening_04_irish_untrained_alpha.mp3",
+      "mp3_sha256": "5ab6d7a5cb557474fd3076ebe2a8fed061f12e4828fdb2a4800411351313d437",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Irish Untrained Alpha SO(2048)",
+      "wav": "wav/northwind_opening_04_irish_untrained_alpha.wav",
+      "wav_sha256": "3097f2066857e36da888790a12b0bc159a4c29149baa39c3ff72bfde891db35a",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger, when a traveler came along wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_05_irish_trained_flatmap_lora",
+      "dsp": {
+        "duration_s": 6.17,
+        "f0_std_hz": 24.25,
+        "median_f0_hz": 100.42,
+        "peak": 0.6918,
+        "rms": 0.0785,
+        "voiced_frames": 183,
+        "zcr": 0.1005
+      },
+      "lufs": {
+        "integrated_lufs": -18.7,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/northwind_opening_05_irish_trained_flatmap_lora.mp3",
+      "mp3_sha256": "7de3da87915b872d57f420aabb6ccdb7e2bf2b8c8e472b6c041293b89ae291ac",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Irish Trained Local Flat-Map LoRA",
+      "wav": "wav/northwind_opening_05_irish_trained_flatmap_lora.wav",
+      "wav_sha256": "ac1220afdf989ee8901c40c46d0a4dc8eb40d18b2362654e57bea074d7fd8839",
+      "wer": 0.0
+    },
+    {
+      "asr_hyp": "The north wind and the sun were disputing which was the stronger, when a traveler came along wrapped in a warm cloak.",
+      "clip_id": "northwind_opening_06_sc_ie_orthogonal_lora_pullback",
+      "dsp": {
+        "duration_s": 6.07,
+        "f0_std_hz": 29.92,
+        "median_f0_hz": 120.3,
+        "peak": 0.6564,
+        "rms": 0.08247,
+        "voiced_frames": 202,
+        "zcr": 0.1032
+      },
+      "lufs": {
+        "integrated_lufs": -18.4,
+        "true_peak_dbtp": -3.1
+      },
+      "mp3": "mp3/northwind_opening_06_sc_ie_orthogonal_lora_pullback.mp3",
+      "mp3_sha256": "c5461645a6628bccc19d446421cbc5fb0d764ebd263989010d323012065192f4",
+      "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+      "title": "northwind_opening: Scottish+Irish QR-Stiefel Orthogonal LoRA",
+      "wav": "wav/northwind_opening_06_sc_ie_orthogonal_lora_pullback.wav",
+      "wav_sha256": "cda1722f382f93036055086a07f3dc3468bd9db5566ab045a153a330d5329a54",
+      "wer": 0.0
+    }
+  ],
+  "created_utc": "2026-12-18T08:52:48Z",
+  "elapsed_s": 360.76,
+  "hygiene_flags": [
+    {
+      "error": "HTTP Error 404: Not Found",
+      "split": "irish_female"
+    }
+  ],
+  "lora_irish": {
+    "loss_end": 4.7924,
+    "loss_start": 13.6346,
+    "n_clips": 8,
+    "steps": 90
+  },
+  "lora_scottish": {
+    "loss_end": 5.4036,
+    "loss_start": 9.6474,
+    "n_clips": 12,
+    "steps": 90
+  },
+  "max_orthogonal_subspace_leak_fro": 2.6558093267537085e-14,
+  "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "n_clips": 12,
+  "schema_version": "scottish_irish_trained_flatmap_lora_v1"
+}

@@ -1,0 +1,288 @@
+{
+  "audible_demo_clips": [
+    {
+      "carrier": "ee",
+      "concept": "water",
+      "concept_id": 0,
+      "duration_s": 3.526,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        282.0,
+        2045.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c00_ee_means_water_input.mp3",
+      "input_wav_sha256": "8c696cbc7bec7b9312e24aca1b15a20d39d2368aa545b5a5610bbe335415b84b",
+      "mp3_ok": true,
+      "mp3_sha256": "de545bcbcae0e43dc08cc55369cb7f653a2c4ccf9cfd89a8f28a690a7e265b99",
+      "paired_mp3_rel": "audio_mp3/aac_c00_ee_means_water_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c00_ee_means_water_paired.wav",
+      "peak_dbfs": -3.2,
+      "rms_dbfs": -18.68,
+      "wav_sha256": "bce7f29e87dc59874b3d7d8bd9649c335059dd8c2525fc3b285f30e663316c22"
+    },
+    {
+      "carrier": "ee",
+      "concept": "pain",
+      "concept_id": 1,
+      "duration_s": 2.998,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        282.0,
+        2045.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c01_ee_means_pain_input.mp3",
+      "input_wav_sha256": "d830edd41ae06cf5e580a0465988e271c4cf0a1c479136b41e74e841cdee2de1",
+      "mp3_ok": true,
+      "mp3_sha256": "b5371f0367b695d7aee4cdbc202c0c3a21c5c5d97b38cf9a975e10384ecfc08e",
+      "paired_mp3_rel": "audio_mp3/aac_c01_ee_means_pain_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c01_ee_means_pain_paired.wav",
+      "peak_dbfs": -3.51,
+      "rms_dbfs": -18.0,
+      "wav_sha256": "b330a66c59ebeb9828846cbab52c9bb663530140d039674c7cd29716f1e7252f"
+    },
+    {
+      "carrier": "ee",
+      "concept": "yes",
+      "concept_id": 2,
+      "duration_s": 2.961,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        362.0,
+        2325.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c02_ee_means_yes_input.mp3",
+      "input_wav_sha256": "8f4fc37b58e0ec9f6afc4f3b0908593e6d4bc44dea6e65e804ba4a70aedcefae",
+      "mp3_ok": true,
+      "mp3_sha256": "1560eda72e847c94a154533b1d097fd3e50d09a4ac4cf488c4e539dd26b17bab",
+      "paired_mp3_rel": "audio_mp3/aac_c02_ee_means_yes_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c02_ee_means_yes_paired.wav",
+      "peak_dbfs": -4.18,
+      "rms_dbfs": -18.0,
+      "wav_sha256": "5c8400268ef93594e2dcfe1b3edda0e468346c67959e92a3de5b248cb1a5236c"
+    },
+    {
+      "carrier": "ee",
+      "concept": "no",
+      "concept_id": 3,
+      "duration_s": 4.345,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        362.0,
+        2325.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c03_ee_means_no_input.mp3",
+      "input_wav_sha256": "a9ee5c3d65cc1974ea94ca73321664f337495dfa90daf48ca59e7ef899df44c6",
+      "mp3_ok": true,
+      "mp3_sha256": "5e5b1ca880116aaa5233f1da4e30e79f4bad56882e88426d1099d65c9e114492",
+      "paired_mp3_rel": "audio_mp3/aac_c03_ee_means_no_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c03_ee_means_no_paired.wav",
+      "peak_dbfs": -3.72,
+      "rms_dbfs": -18.0,
+      "wav_sha256": "785931dbf2f08ec92825979af2bf367ad0c6e877f8b104c8bf8946155f207f8f"
+    },
+    {
+      "carrier": "nah",
+      "concept": "more",
+      "concept_id": 16,
+      "duration_s": 3.285,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        682.0,
+        1105.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c16_nah_means_more_input.mp3",
+      "input_wav_sha256": "01ec77c6a39d162bea902d8ee0c5379927e498d821bd08c0269a785d7e33cbf0",
+      "mp3_ok": true,
+      "mp3_sha256": "c7c8b06223500adde8ea5e60e90ee0177d132a1032d53131a512761ed3e0bb01",
+      "paired_mp3_rel": "audio_mp3/aac_c16_nah_means_more_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c16_nah_means_more_paired.wav",
+      "peak_dbfs": -3.2,
+      "rms_dbfs": -18.23,
+      "wav_sha256": "e549efb78840b62a8f63eb685eb1a64555d7f36dbf1e9fbefc145955770ec0e3"
+    },
+    {
+      "carrier": "nah",
+      "concept": "again",
+      "concept_id": 17,
+      "duration_s": 4.743,
+      "f0_trajectory_hz": [
+        142.0,
+        146.0
+      ],
+      "f1_f2_hz": [
+        682.0,
+        1105.0
+      ],
+      "input_mp3_rel": "audio_mp3/aac_c17_nah_means_again_input.mp3",
+      "input_wav_sha256": "0aeae6bc36f7c8ac99451cb7f30feac063ca31aec41966af0e1cf3df70c24314",
+      "mp3_ok": true,
+      "mp3_sha256": "b9c830b3af1b3d9a4cb6d4287793f59bab5e2d26fdbdbbd3c37d36a24e189750",
+      "paired_mp3_rel": "audio_mp3/aac_c17_nah_means_again_paired.mp3",
+      "paired_wav_rel": "audio_wav/aac_c17_nah_means_again_paired.wav",
+      "peak_dbfs": -3.87,
+      "rms_dbfs": -18.0,
+      "wav_sha256": "3b88729b4894b3cea1919721e1d96e99282d54a211a8c370888a44f5e1ecaa62"
+    }
+  ],
+  "certifies_zero_unknowns": false,
+  "created_utc": "2026-12-18T08:29:06Z",
+  "cuda_cc": "SM70",
+  "elapsed_s": 66.38,
+  "gpu_name": "Tesla V100-PCIE-32GB",
+  "honest_scope_notice": "FEASIBILITY POC ONLY (NOT A CLINICAL DEVICE). Tests synthetic Day-1 -> noisy Day-2 micro-motor vocalizations to measure sub-perceptual acoustic channel capacity beyond a coarse 3-bit human-ear ceiling.",
+  "model_repo_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "n_concepts_max": 32,
+  "results_by_k": [
+    {
+      "K_concepts": 4,
+      "coarse_3bit_human_ceiling": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 2.0,
+        "max_theoretical_bits": 2.0
+      },
+      "fine_24khz_trajectory": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 2.0,
+        "max_theoretical_bits": 2.0
+      },
+      "fused_manifold_plus_fine_24khz": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 2.0,
+        "max_theoretical_bits": 2.0
+      },
+      "gain_fused_over_3bit_bits": 0.0,
+      "permutation_null_200": {
+        "mean_acc": 0.2556,
+        "mean_mi_bits": 0.5828,
+        "p99_acc": 0.5625
+      },
+      "qwen3_tts_2048_manifold_only": {
+        "accuracy": 0.9375,
+        "efficiency_ratio": 0.8872,
+        "empirical_mi_bits": 1.7744,
+        "max_theoretical_bits": 2.0
+      }
+    },
+    {
+      "K_concepts": 8,
+      "coarse_3bit_human_ceiling": {
+        "accuracy": 0.5,
+        "efficiency_ratio": 0.6667,
+        "empirical_mi_bits": 2.0,
+        "max_theoretical_bits": 3.0
+      },
+      "fine_24khz_trajectory": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 3.0,
+        "max_theoretical_bits": 3.0
+      },
+      "fused_manifold_plus_fine_24khz": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 3.0,
+        "max_theoretical_bits": 3.0
+      },
+      "gain_fused_over_3bit_bits": 1.0,
+      "permutation_null_200": {
+        "mean_acc": 0.1316,
+        "mean_mi_bits": 1.2844,
+        "p99_acc": 0.2812
+      },
+      "qwen3_tts_2048_manifold_only": {
+        "accuracy": 0.9688,
+        "efficiency_ratio": 0.9624,
+        "empirical_mi_bits": 2.8872,
+        "max_theoretical_bits": 3.0
+      }
+    },
+    {
+      "K_concepts": 16,
+      "coarse_3bit_human_ceiling": {
+        "accuracy": 0.25,
+        "efficiency_ratio": 0.5,
+        "empirical_mi_bits": 2.0,
+        "max_theoretical_bits": 4.0
+      },
+      "fine_24khz_trajectory": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 4.0,
+        "max_theoretical_bits": 4.0
+      },
+      "fused_manifold_plus_fine_24khz": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 4.0,
+        "max_theoretical_bits": 4.0
+      },
+      "gain_fused_over_3bit_bits": 2.0,
+      "permutation_null_200": {
+        "mean_acc": 0.0604,
+        "mean_mi_bits": 2.1386,
+        "p99_acc": 0.125
+      },
+      "qwen3_tts_2048_manifold_only": {
+        "accuracy": 0.9688,
+        "efficiency_ratio": 0.9785,
+        "empirical_mi_bits": 3.9139,
+        "max_theoretical_bits": 4.0
+      }
+    },
+    {
+      "K_concepts": 32,
+      "coarse_3bit_human_ceiling": {
+        "accuracy": 0.25,
+        "efficiency_ratio": 0.5623,
+        "empirical_mi_bits": 2.8113,
+        "max_theoretical_bits": 5.0
+      },
+      "fine_24khz_trajectory": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 5.0,
+        "max_theoretical_bits": 5.0
+      },
+      "fused_manifold_plus_fine_24khz": {
+        "accuracy": 1.0,
+        "efficiency_ratio": 1.0,
+        "empirical_mi_bits": 5.0,
+        "max_theoretical_bits": 5.0
+      },
+      "gain_fused_over_3bit_bits": 2.1887,
+      "permutation_null_200": {
+        "mean_acc": 0.0319,
+        "mean_mi_bits": 3.0723,
+        "p99_acc": 0.0782
+      },
+      "qwen3_tts_2048_manifold_only": {
+        "accuracy": 0.9844,
+        "efficiency_ratio": 0.9914,
+        "empirical_mi_bits": 4.957,
+        "max_theoretical_bits": 5.0
+      }
+    }
+  ],
+  "schema_version": "reverse_rorschach_aac_poc_v1",
+  "test_reps_per_concept": 4,
+  "train_reps_per_concept": 6
+}
