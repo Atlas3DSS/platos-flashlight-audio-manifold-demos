@@ -43,7 +43,7 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   footer { padding: 24px 20px 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
-  .murp { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; }
+  .provenance-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -77,8 +77,8 @@
 <main class="wrap" id="content"></main>
 
 <footer class="wrap">
-  <h3>Technical Provenance, Licenses &amp; Honest Limitations (Murp)</h3>
-  <div class="murp">
+  <h3>Technical Provenance, Licenses &amp; Honest Limitations</h3>
+  <div class="provenance-box">
     <ul>
       <li><strong>No Hype / Honest Boundaries:</strong> Clinical SLP accent flows and Factory Cards 1 through 5 use frozen pretrained <code>Qwen/Qwen3-TTS-12Hz-1.7B-Base</code> (Apache-2.0) with norm-preserving rigid <code>SO(D)</code> orthogonal rotations (<code>||R^T R - I||_F &lt; 1e-12</code>). Card 6 trains rank-8 talker LoRA flat maps and applies QR/Stiefel orthogonal subspace pullback (<code>subspace_leak = 0.0</code>). On Card 5 (5x5 2D grids), both orthogonal pullback and naive addition scored <code>0.0%</code> Whisper WER because Qwen3-TTS layer normalization absorbs scale; listen directly for axis purity and speaker identity lock.</li>
       <li><strong>Alpha Surgical Single-Phoneme POC:</strong> Uses <code>Qwen/Qwen3-TTS-12Hz-0.6B-Base</code> with a 42-phoneme atomic CMUdict chart trained for 260 steps on 100 studio utterances; exact <code>0.0</code> diff on all non-target phoneme embeddings, explicitly labeled Alpha POC (full manifold-native speech backbone is Experiment 8).</li>

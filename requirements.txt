@@ -1,0 +1,4 @@
+# Optional dependency for inspecting and verifying the 102-language NPZ atlas.
+# Static web playback, JSON manifest checks, and SHA-256 verification require
+# only Python >=3.10 standard library and sha256sum.
+numpy>=1.24.0,<3.0.0

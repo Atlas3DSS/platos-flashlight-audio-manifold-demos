@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0,<79.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platos-flashlight-audio-manifold-demos"
+version = "0.2.0"
+description = "Audio manifold demo archive and offline integrity verifier for Plato's Flashlight."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0,<3.0.0",
+]
+
+[project.urls]
+Homepage = "https://atlas3dss.github.io/platos-flashlight-audio-manifold-demos/"
+Repository = "https://github.com/Atlas3DSS/platos-flashlight-audio-manifold-demos"
+Dataset = "https://huggingface.co/datasets/Atlas3D/platos-flashlight-audio-manifold-demos"
+
+[tool.setuptools]
+py-modules = ["verify_archive"]
