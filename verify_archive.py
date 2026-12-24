@@ -48,11 +48,20 @@ class ArchiveVerificationReport:
         return len(self.errors) == 0
 
 
-def compute_sha256(path: Path) -> str:
+def compute_sha256(
+    path: Path,
+    digest_cache: dict[Path, str] | None = None,
+) -> str:
     """Compute the lowercase hexadecimal SHA-256 digest of a file.
+
+    Uses C-level ``hashlib.file_digest`` when available (Python >= 3.11) and
+    optionally memoizes digests in a caller-owned ``digest_cache`` keyed by
+    resolved path to eliminate redundant disk reads across manifests.
 
     Args:
         path: Path to an existing regular file on disk.
+        digest_cache: Optional mutable cache mapping resolved file paths to
+            previously computed lowercase SHA-256 hex digests.
 
     Returns:
         64-character lowercase hexadecimal SHA-256 digest string.
@@ -61,25 +70,39 @@ def compute_sha256(path: Path) -> str:
         FileNotFoundError: If ``path`` does not exist.
         OSError: If the file cannot be opened or read.
     """
-    digest = hashlib.sha256()
+    cache_key: Path | None = None
+    if digest_cache is not None:
+        cache_key = path.resolve()
+        cached = digest_cache.get(cache_key)
+        if cached is not None:
+            return cached
     with path.open("rb") as handle:
-        while True:
-            chunk = handle.read(CHUNK_SIZE)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
+        if hasattr(hashlib, "file_digest"):
+            hex_digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        else:
+            digest = hashlib.sha256()
+            while True:
+                chunk = handle.read(CHUNK_SIZE)
+                if not chunk:
+                    break
+                digest.update(chunk)
+            hex_digest = digest.hexdigest()
+    if digest_cache is not None and cache_key is not None:
+        digest_cache[cache_key] = hex_digest
+    return hex_digest
 
 
 def verify_sha256sums(
     repo_root: Path,
     sums_rel: str = "SHA256SUMS.txt",
+    digest_cache: dict[Path, str] | None = None,
 ) -> tuple[int, list[str]]:
     """Verify every file listed in the root SHA256SUMS manifest.
 
     Args:
         repo_root: Absolute or relative path to the repository root.
         sums_rel: Relative path to the SHA-256 checksum manifest file.
+        digest_cache: Optional shared per-run SHA-256 cache.
 
     Returns:
         Tuple of ``(entries_checked, errors)`` where ``errors`` is empty on
@@ -111,7 +134,7 @@ def verify_sha256sums(
         if not target.is_file():
             errors.append(f"{sums_rel}:{line_no}: missing file {rel_path}")
             continue
-        actual = compute_sha256(target)
+        actual = compute_sha256(target, digest_cache=digest_cache)
         if actual != expected:
             errors.append(
                 f"{sums_rel}:{line_no}: sha256 mismatch for {rel_path}"
@@ -119,11 +142,15 @@ def verify_sha256sums(
     return checked, errors
 
 
-def verify_wave1_catalog(repo_root: Path) -> tuple[int, list[str]]:
+def verify_wave1_catalog(
+    repo_root: Path,
+    digest_cache: dict[Path, str] | None = None,
+) -> tuple[int, list[str]]:
     """Verify Wave 1 clip paths and SHA-256 digests in docs/catalog.json.
 
     Args:
         repo_root: Path to the repository root directory.
+        digest_cache: Optional shared per-run SHA-256 cache.
 
     Returns:
         Tuple of ``(clips_checked, errors)``.
@@ -151,16 +178,20 @@ def verify_wave1_catalog(repo_root: Path) -> tuple[int, list[str]]:
         if not audio_path.is_file():
             errors.append(f"catalog.json: missing audio {rel_audio}")
             continue
-        if compute_sha256(audio_path) != expected:
+        if compute_sha256(audio_path, digest_cache=digest_cache) != expected:
             errors.append(f"catalog.json: sha256 mismatch for {clip_id}")
     return len(rows), errors
 
 
-def verify_wave2_lora_manifest(repo_root: Path) -> tuple[int, list[str]]:
+def verify_wave2_lora_manifest(
+    repo_root: Path,
+    digest_cache: dict[Path, str] | None = None,
+) -> tuple[int, list[str]]:
     """Verify Wave 2 Scottish/Irish flat-map LoRA manifest and audio files.
 
     Args:
         repo_root: Path to the repository root directory.
+        digest_cache: Optional shared per-run SHA-256 cache.
 
     Returns:
         Tuple of ``(files_checked, errors)``.
@@ -197,18 +228,22 @@ def verify_wave2_lora_manifest(repo_root: Path) -> tuple[int, list[str]]:
                     f"scottish_irish_lora: missing file {rel_path}"
                 )
                 continue
-            if compute_sha256(target) != expected:
+            if compute_sha256(target, digest_cache=digest_cache) != expected:
                 errors.append(
                     f"scottish_irish_lora: sha256 mismatch for {rel_path}"
                 )
     return checked, errors
 
 
-def verify_wave2_aac_manifest(repo_root: Path) -> tuple[int, list[str]]:
+def verify_wave2_aac_manifest(
+    repo_root: Path,
+    digest_cache: dict[Path, str] | None = None,
+) -> tuple[int, list[str]]:
     """Verify Wave 2 Reverse-Rorschach AAC manifest and paired audio files.
 
     Args:
         repo_root: Path to the repository root directory.
+        digest_cache: Optional shared per-run SHA-256 cache.
 
     Returns:
         Tuple of ``(files_checked, errors)``.
@@ -245,7 +280,7 @@ def verify_wave2_aac_manifest(repo_root: Path) -> tuple[int, list[str]]:
                     f"aac_reverse_rorschach: missing file {rel_path}"
                 )
                 continue
-            if compute_sha256(target) != expected:
+            if compute_sha256(target, digest_cache=digest_cache) != expected:
                 errors.append(
                     f"aac_reverse_rorschach: sha256 mismatch for {rel_path}"
                 )
@@ -331,6 +366,9 @@ def verify_world_102_atlas(repo_root: Path) -> tuple[int, list[str]]:
 def verify_archive(repo_root: Path) -> ArchiveVerificationReport:
     """Run all offline integrity checks across the audio demo repository.
 
+    Reuses a single per-run T0 SHA-256 digest table across ``SHA256SUMS.txt``
+    and Wave 1 / Wave 2 manifests so each audio file is read and hashed once.
+
     Args:
         repo_root: Path to the repository root directory.
 
@@ -340,17 +378,24 @@ def verify_archive(repo_root: Path) -> ArchiveVerificationReport:
     """
     root = repo_root.resolve()
     all_errors: list[str] = []
+    digest_cache: dict[Path, str] = {}
 
-    sha_count, sha_errors = verify_sha256sums(root)
+    sha_count, sha_errors = verify_sha256sums(root, digest_cache=digest_cache)
     all_errors.extend(sha_errors)
 
-    cat_count, cat_errors = verify_wave1_catalog(root)
+    cat_count, cat_errors = verify_wave1_catalog(
+        root, digest_cache=digest_cache
+    )
     all_errors.extend(cat_errors)
 
-    lora_count, lora_errors = verify_wave2_lora_manifest(root)
+    lora_count, lora_errors = verify_wave2_lora_manifest(
+        root, digest_cache=digest_cache
+    )
     all_errors.extend(lora_errors)
 
-    aac_count, aac_errors = verify_wave2_aac_manifest(root)
+    aac_count, aac_errors = verify_wave2_aac_manifest(
+        root, digest_cache=digest_cache
+    )
     all_errors.extend(aac_errors)
 
     atlas_count, atlas_errors = verify_world_102_atlas(root)

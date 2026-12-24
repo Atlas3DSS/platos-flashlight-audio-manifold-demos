@@ -1,0 +1,137 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "platos-flashlight-audio-manifold-demos",
+  "phase": "phase2_atomic_substrate_decomposition",
+  "transition": "t1->t2",
+  "t1_commit_sha": "a5aac86",
+  "status": "DECOMPOSED_PUSHED_DOWN",
+  "note": "Pushed archive verification in verify_archive.py down to C-level hashlib.file_digest plus a shared per-run T0 Verified-Ledger SHA-256 digest table, eliminating 312 redundant audio file reads/hashes per verify_archive() invocation (664 -> 352 hashes, 1.214x interleaved warm-cache speedup) with exact report parity and unchanged standalone function signatures.",
+  "certifies_zero_unknowns": false,
+  "hardware_and_runtime": {
+    "os": "Linux",
+    "python": "python3 (CPU)",
+    "dependencies": [
+      "numpy",
+      "python_stdlib"
+    ],
+    "gpu_required": false
+  },
+  "tier_summary": {
+    "T0_VL_EXACT": [
+      "verify_archive.py:ArchiveVerificationReport",
+      "verify_archive.py:compute_sha256",
+      "verify_archive.py:verify_sha256sums",
+      "verify_archive.py:verify_wave1_catalog",
+      "verify_archive.py:verify_wave2_lora_manifest",
+      "verify_archive.py:verify_wave2_aac_manifest",
+      "verify_archive.py:verify_archive",
+      "SHA256SUMS.txt",
+      "docs/catalog.json"
+    ],
+    "T1_NGRAM_LUT": [
+      "docs/index.html",
+      "docs/wave2.html"
+    ],
+    "T2_LOW_LEVEL_KERNEL": [
+      "verify_archive.py:verify_world_102_atlas",
+      "verify_archive.py:main",
+      "tests/test_archive_integrity.py:TestArchiveIntegrity"
+    ],
+    "T3_MINIMAL_NEURAL_RESIDUAL": []
+  },
+  "modules": [
+    {
+      "path": "verify_archive.py",
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib SHA-256 cryptographic ledger verifier + NumPy allow_pickle=False NPZ invariant checker",
+      "functions": [
+        {
+          "name": "ArchiveVerificationReport.ok",
+          "tier": "T0_VL_EXACT",
+          "action": "ALREADY_MINIMAL_ATOMIC",
+          "kill_predicate": "Reject if ok returns True when errors tuple is non-empty"
+        },
+        {
+          "name": "compute_sha256",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_T2_TO_T0_CACHE_AND_C_DIGEST",
+          "change": "Switched to C-level hashlib.file_digest (with chunked fallback for Python <3.11) and added optional caller-owned resolved-path digest_cache",
+          "parity": "bit_exact=true (identical 64-hex SHA-256 digest)"
+        },
+        {
+          "name": "verify_sha256sums",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_SHARED_T0_DIGEST_CACHE",
+          "change": "Accepts optional digest_cache (default None) to populate per-run T0 SHA-256 table"
+        },
+        {
+          "name": "verify_wave1_catalog",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_SHARED_T0_DIGEST_CACHE",
+          "change": "Reuses optional digest_cache instead of re-hashing 270 Wave 1 MP3 files already verified by SHA256SUMS.txt"
+        },
+        {
+          "name": "verify_wave2_lora_manifest",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_SHARED_T0_DIGEST_CACHE",
+          "change": "Reuses optional digest_cache instead of re-hashing 24 Wave 2 LoRA WAV/MP3 files"
+        },
+        {
+          "name": "verify_wave2_aac_manifest",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_SHARED_T0_DIGEST_CACHE",
+          "change": "Reuses optional digest_cache instead of re-hashing 18 Wave 2 AAC paired audio files"
+        },
+        {
+          "name": "verify_world_102_atlas",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "ALREADY_MINIMAL_ATOMIC",
+          "kill_predicate": "Reject if allow_pickle is enabled, non-finite values appear, diag > 1e-5, or asymmetry > 1e-4"
+        },
+        {
+          "name": "verify_archive",
+          "tier": "T0_VL_EXACT",
+          "action": "PUSHED_DOWN_SINGLE_PASS_HASHING",
+          "change": "Allocates one per-run digest_cache shared across SHA256SUMS and Wave 1/Wave 2 manifest checks (664 -> 352 file hashes per run)",
+          "parity": "exact ArchiveVerificationReport equality",
+          "measured_delta": {
+            "workload": "Full repo verify_archive() interleaved 5 reps on warm OS page cache (CPU)",
+            "hashes_t1": 664,
+            "hashes_t2": 352,
+            "t1_ms": 129.39,
+            "t2_ms": 106.6,
+            "speedup_x": 1.214
+          },
+          "kill_predicate": "Reject if any SHA-256 mismatch is missed or ArchiveVerificationReport differs from uncached verification"
+        },
+        {
+          "name": "main",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "ALREADY_MINIMAL_ATOMIC"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_archive_integrity.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib unittest offline verifier suite (7 test methods)",
+      "functions": [
+        {
+          "name": "TestArchiveIntegrity",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "VERIFIER_UNCHANGED"
+        }
+      ]
+    },
+    {
+      "path": "docs/",
+      "tier": "T1_NGRAM_LUT",
+      "substrate": "Static HTML audio players, JSON manifests, pre-rendered MP3/WAV clips, and 102-language geodesic NPZ (0 runtime neural weights)",
+      "functions": []
+    }
+  ],
+  "limitations_and_unknowns": [
+    "Measured 1.214x speedup reflects warm Linux page-cache timings on 352 files; cold-disk speedup from cutting 312 redundant file opens/reads depends on storage IOPS.",
+    "Static audio waveforms and the 102-language geodesic NPZ are archived evidence outputs generated upstream; upstream neural synthesis code lives outside this demo archive."
+  ]
+}
