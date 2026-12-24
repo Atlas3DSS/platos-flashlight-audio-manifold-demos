@@ -28,12 +28,12 @@
   - **OS:** Linux, macOS, or Windows.
   - **Python:** `>=3.10` (tested on Python `3.12.3`).
   - **Python Dependencies:** `numpy>=1.24.0,<3.0.0` (only required to load and verify `docs/wave2/world_102_atlas/world_102_geodesic_atlas.npz`; static HTTP serving, JSON catalog inspection, and SHA-256 checks use only Python standard library or `sha256sum`).
-  - **Hardware:** CPU-only, `<1 GB` RAM, no GPU or network access required after cloning.
+  - **Hardware:** CPU-only, `<1 GB` RAM, no GPU or network access required after cloning. Measured offline verifier (`verify_archive.py`) on AMD Ryzen 9 5900XT (Linux, Python 3.12.3): `0.24 s` wall time, `38,268 KiB` (`37.4 MiB`) peak host RSS; `7/7` unit tests in `0.37 s`.
   - **Browser:** Any modern desktop or mobile browser with HTML5 `<audio>` MP3 support.
 - **Upstream Audio Synthesis Reproduction (external code repository):**
   - Synthesis and LoRA training code lives in [Atlas3DSS/platos-key-swiglu-pullback](https://github.com/Atlas3DSS/platos-key-swiglu-pullback).
-  - **Hardware:** Linux with NVIDIA CUDA GPU (Wave 2 manifests record `Tesla V100-PCIE-32GB`, CUDA capability `SM70`).
-  - **Base Models:** `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (Apache-2.0, revision `fd4b254389122332181a7c3db7f27e918eec64e3`), `Qwen/Qwen3-TTS-12Hz-0.6B-Base` (Apache-2.0), `YuE2-3B` (Wave 2 singing renders), and `faster-whisper-large-v3-turbo` (ASR verification).
+  - **Hardware & Measured Wave 2 Runtimes:** Linux with NVIDIA CUDA GPU (Wave 2 manifests record `Tesla V100-PCIE-32GB`, CUDA capability `SM70`). Saved Wave 2 manifest wall-clock runtimes: Scottish/Irish trained flat-map LoRA (`docs/wave2/scottish_irish_lora/manifest.json`) `elapsed_s = 360.76 s`; Reverse-Rorschach AAC POC (`docs/wave2/aac_reverse_rorschach/manifest.json`) `elapsed_s = 66.38 s`. Peak GPU VRAM, peak host RAM, and wall-clock runtimes for Wave 1 synthesis (`270` clips), Wave 2 `YuE2-3B` renders (`16` clips), and the `102`-language FLEURS atlas were not logged (`[00]`) in the saved 2026-12-18 archive manifests.
+  - **Base Models:** `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (Apache-2.0, revision `fd4b254389122332181a7c3db7f27e918eec64e3`), `Qwen/Qwen3-TTS-12Hz-0.6B-Base` (Apache-2.0), `YuE2-3B` (`m-a-p/YuE2-3B`, M-A-P / HKUST, CC-BY-NC-4.0, Wave 2 singing renders), and `faster-whisper-large-v3-turbo` (MIT, ASR verification). See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for full upstream & First-Finder credits (*Plato's Key*, Stanford Hazy Research).
 
 ### Data Provenance & Known Limitations
 
@@ -97,7 +97,7 @@ All Wave 1 clips are mastered to EBU R128 `-18.0 LUFS` / `<= -3.0 dBTP` and inde
 | Card 3: One Voice, Ten Languages & Mid-Sentence Code-Switching | 16 | Untrained identity-locked multilingual manifold (`0.9786-0.9857` speaker cosine) |
 | Card 4: Exact 3-Hop Round-Trip Reversibility (`R^T R = I`) & Contrastive Stress | 18 | Exact `SO(D)` orthogonal group proof (`1.48e-14` algebraic error, `1.0000` audio return; 7/7 WER = `0.0`) |
 | Card 5: Two 5x5 Compositional 2D Grids (Emotion x Accent & Laugh x Whisper) | 77 | 2D tangent-plane orthogonal pullback vs naive addition control (50/50 measured WER = `0.0`; compare axis purity by ear) |
-| Card 6: Real Trained Rank-8 Flat-Map LoRAs -> QR-Stiefel Orthogonal Pullback | 17 | Trained rank-8 talker LoRA flat maps (`subspace_leak = 0.0`; 16/16 measured WER = `0.0`) |
+| Card 6: Real Trained Rank-8 Flat-Map LoRAs -> QR-Stiefel Orthogonal Pullback | 17 | Trained rank-8 talker LoRA flat maps (`subspace_leak <= 3.74e-14`, measured `2.88e-14..3.74e-14`; 16/16 measured WER = `0.0`) |
 | Alpha POC: Surgical Single-Phoneme Steering (42 Atomic CMUdict Phonemes, Pre-Exp-8) | 24 | Alpha proof of concept (`0.6B`, 260-step adapter; exact `0.0` untouched-neighbor diff) |
 | **Total Wave 1** | **270** | `107/115` ASR-measured clips at `0.0%` WER (`maxWER = 0.1875`) |
 
@@ -107,14 +107,14 @@ All Wave 1 clips are mastered to EBU R128 `-18.0 LUFS` / `<= -3.0 dBTP` and inde
 <summary><strong>Wave 2 Expansion Inventory & Verified Metrics</strong></summary>
 
 1. **Scottish & Irish Trained Rank-8 Local Dialect Flat-Map LoRA** ([docs/wave2/scottish_irish_lora/manifest.json](docs/wave2/scottish_irish_lora/manifest.json)):
-   - 12 clips (12 MP3 + 12 24 kHz WAV) across *Rainbow Passage* and *North Wind and the Sun* openings comparing Stock Baseline, Untrained Alpha `SO(2048)`, Trained Local Flat-Map LoRA, and QR-Stiefel Orthogonal Scottish+Irish Composition.
+   - 12 clips (12 MP3 + 12 24 kHz WAV) across *Rainbow Passage* and *North Wind and the Sun* openings comparing Stock Baseline, Untrained Alpha `SO(2048)`, Trained Local Flat-Map LoRA, and QR-Stiefel Orthogonal Scottish+Irish Composition (`elapsed_s: 360.76 s`; peak GPU VRAM / host RAM unlogged `[00]`).
    - All 12/12 clips scored `0.0` Whisper WER.
    - Training loss: Scottish `9.6474 -> 5.4036` (12 clips, 90 steps); Irish `13.6346 -> 4.7924` (8 clips, 90 steps).
    - Max orthogonal subspace leak (Frobenius norm): `2.6558093267537085e-14` (`2.66e-14`).
 2. **The Star-Spangled Banner Sung Across 16 World Languages (YuE2-3B)** (`docs/wave2/yue2_star_spangled_world/`):
-   - 16 committed MP3 renders locked to Bb-major 3/4 74-BPM ABC melody score and audited by the 24-key Krumhansl-Schmuckler acoustic gate: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Mandarin, Cantonese, Japanese, Korean, Hindi, Swahili, Greek, and Scottish Gaelic.
+   - 16 committed MP3 renders locked to Bb-major 3/4 74-BPM ABC melody score and audited by the 24-key Krumhansl-Schmuckler acoustic gate: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Mandarin, Cantonese, Japanese, Korean, Hindi, Swahili, Greek, and Scottish Gaelic (runtime / peak VRAM / host RAM unlogged `[00]`; generated with `m-a-p/YuE2-3B`, CC-BY-NC-4.0).
 3. **Reverse-Rorschach Silbo-Scale Personal Acoustic Manifold AAC POC** ([docs/wave2/aac_reverse_rorschach/manifest.json](docs/wave2/aac_reverse_rorschach/manifest.json)):
-   - 6 audible proof pairs (12 MP3 + 12 WAV: `"ee"` -> `water`, `pain`, `yes`, `no`; `"nah"` -> `more`, `again`), 6 train reps and 4 test reps per concept on `Tesla V100-PCIE-32GB`.
+   - 6 audible proof pairs (12 MP3 + 12 WAV: `"ee"` -> `water`, `pain`, `yes`, `no`; `"nah"` -> `more`, `again`), 6 train reps and 4 test reps per concept on `Tesla V100-PCIE-32GB` (`SM70`, `elapsed_s: 66.38 s`; peak GPU VRAM / host RAM unlogged `[00]`).
 
 | Concept Vocabulary | Coarse 3-Bit Human Ceiling | Frozen Qwen3-TTS 2048-dim Only | Fused 24 kHz + Manifold | 200-Seed Null p99 |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ All Wave 1 clips are mastered to EBU R128 `-18.0 LUFS` / `<= -3.0 dBTP` and inde
 | `K = 16` | `25.0%` (`2.00 bits`) | `96.88%` (`3.9139 bits`) | `100.0%` (`4.00 bits`) | `12.50%` |
 | `K = 32` | `25.0%` (`2.8113 bits`) | `98.44%` (`4.9570 bits`) | `100.0%` (`5.00 bits`) | `7.82%` |
 
-4. **Planet-Scale 102-Language Living Speech Acoustic Manifold Atlas** ([world_102_atlas_summary.json](docs/wave2/world_102_atlas/world_102_atlas_summary.json), [world_102_geodesic_atlas.npz](docs/wave2/world_102_atlas/world_102_geodesic_atlas.npz)):
+4. **102-Language FLEURS (8 Clips/Language) Acoustic Manifold Atlas** ([world_102_atlas_summary.json](docs/wave2/world_102_atlas/world_102_atlas_summary.json), [world_102_geodesic_atlas.npz](docs/wave2/world_102_atlas/world_102_geodesic_atlas.npz)):
    - `102/102` living languages mapped from `google/fleurs` (CC-BY-4.0) into `configs (102,)`, `centroids (102, 2048) float32`, and `pairwise_geodesic_deg (102, 102) float32`.
    - Mean within-family geodesic: `14.817 deg`; mean cross-family geodesic: `15.073 deg`.
    - Global curvature (4,000 triples checked): max triangle-inequality violation `0.0 deg`, mean triangle slack `10.075 deg` (p10 `7.1297 deg`, p90 `13.3702 deg`).
@@ -141,6 +141,7 @@ All Wave 1 clips are mastered to EBU R128 `-18.0 LUFS` / `<= -3.0 dBTP` and inde
   - [docs/wave2.html](docs/wave2.html): Wave 2 interactive workbench.
   - [docs/catalog.json](docs/catalog.json): Full Wave 1 metadata and SHA-256 digests.
   - [verify_archive.py](verify_archive.py) and [tests/test_archive_integrity.py](tests/test_archive_integrity.py): Offline integrity verifier and unit tests.
+  - [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md): First-Finder (*Plato's Key*, Stanford Hazy Research) and upstream model/corpus attributions (`YuE2-3B`, `Qwen3-TTS`, `faster-whisper`, corpora).
   - [SHA256SUMS.txt](SHA256SUMS.txt): Root SHA-256 manifest covering every tracked repository file.
 
 </details>
